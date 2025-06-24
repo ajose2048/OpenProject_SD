@@ -47,15 +47,10 @@ import '@uirouter/angular';
 // import 'jquery-ui/ui/widgets/tooltip';
 import 'core-vendor/jquery-ui-1.14.1/jquery-ui';
 
-import moment from 'moment';
-import 'moment/locale/de';
-import 'moment/locale/en-gb';
-
 import 'jquery.caret';
 // Text highlight for autocompleter
 import 'mark.js/dist/jquery.mark.min';
 
-import 'moment-timezone/builds/moment-timezone-with-data.min';
 // eslint-disable-next-line import/extensions,import/no-extraneous-dependencies
 import '@openproject/primer-view-components/app/assets/javascripts/primer_view_components.js';
 
@@ -69,5 +64,4 @@ declare global {
 }
 
 window._ = lodash;
-window.moment = moment;
 window.URI = URI;
