@@ -69,8 +69,8 @@ class MergeWikiContentIntoPage < ActiveRecord::Migration[7.0]
 
   def drop_wiki_contents
     drop_table :wiki_contents do |t|
-      t.integer :page_id, null: false
-      t.integer :author_id
+      t.bigint :page_id, null: false
+      t.bigint :author_id
       t.text :text, limit: 16.megabytes
       t.datetime :updated_at, null: false
       t.integer :lock_version, null: false

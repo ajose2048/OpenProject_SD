@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -41,14 +43,15 @@ class Tables::CustomFields < Tables::Base
       t.boolean :is_for_all, default: false, null: false
       t.boolean :is_filter, default: false, null: false
       t.integer :position, default: 1
-      t.boolean :searchable, default: false
-      t.boolean :editable, default: true
+      t.boolean :searchable, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :editable, default: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :visible, default: true, null: false
-      t.boolean :multi_value, default: false
+      t.boolean :multi_value, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.text :default_value
-      t.string :name, limit: 255, default: nil
-      t.datetime :created_at
-      t.datetime :updated_at
+      t.string :name, limit: nil, default: "null"
+      t.datetime :created_at, precision: nil
+      t.datetime :updated_at, precision: nil
+      t.boolean :content_right_to_left, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
 
       t.index %i[id type], name: "index_custom_fields_on_id_and_type"
     end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -30,12 +32,9 @@ require_relative "base"
 
 class Tables::UserPreferences < Tables::Base
   def self.table(migration)
-    create_table migration do |t|
-      t.integer :user_id, default: 0, null: false
-      t.text :others
-      t.boolean :hide_mail, default: true
-      t.string :time_zone
-      t.boolean :impaired, default: false
+    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+      t.bigint :user_id, null: false
+      t.jsonb :settings, default: {}
 
       t.index :user_id, name: "index_user_preferences_on_user_id"
     end

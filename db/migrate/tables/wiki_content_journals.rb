@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -30,13 +32,10 @@ require_relative "base"
 
 class Tables::WikiContentJournals < Tables::Base
   def self.table(migration)
-    create_table migration do |t|
-      t.integer :journal_id, null: false
-      t.integer :page_id, null: false
-      t.integer :author_id
+    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+      t.bigint :page_id, null: false
+      t.bigint :author_id
       t.text :text, limit: (1.gigabyte - 1)
-
-      t.index [:journal_id]
     end
   end
 end

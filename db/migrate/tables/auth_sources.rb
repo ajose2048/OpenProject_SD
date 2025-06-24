@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -29,7 +31,7 @@
 require_relative "base"
 
 class Tables::AuthSources < Tables::Base
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.string :type, limit: 30, default: "", null: false
       t.string :name, limit: 60, default: "", null: false
@@ -43,8 +45,10 @@ class Tables::AuthSources < Tables::Base
       t.string :attr_lastname, limit: 30
       t.string :attr_mail, limit: 30
       t.boolean :onthefly_register, default: false, null: false
-      t.boolean :tls, default: false, null: false
       t.string :attr_admin
+      t.timestamps precision: nil
+      t.integer :tls_mode, default: 0, null: false
+      t.text :filter_string, null: true
 
       t.index %i[id type], name: "index_auth_sources_on_id_and_type"
     end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -31,26 +33,25 @@ require_relative "base"
 class Tables::WorkPackageJournals < Tables::Base
   # rubocop:disable Metrics/AbcSize
   def self.table(migration)
-    create_table migration do |t|
-      t.integer :journal_id, null: false
-      t.integer :type_id, default: 0, null: false
-      t.integer :project_id, default: 0, null: false
+    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+      t.bigint :type_id, null: false
+      t.bigint :project_id, null: false
       t.string :subject, default: "", null: false
       t.text :description
       t.date :due_date
-      t.integer :category_id
-      t.integer :status_id, default: 0, null: false
-      t.integer :assigned_to_id
-      t.integer :priority_id, default: 0, null: false
-      t.integer :fixed_version_id
-      t.integer :author_id, default: 0, null: false
+      t.bigint :category_id
+      t.bigint :status_id, null: false
+      t.bigint :assigned_to_id
+      t.bigint :priority_id, null: false
+      t.bigint :version_id
+      t.bigint :author_id, null: false
       t.integer :done_ratio, default: 0, null: false
       t.float :estimated_hours
+      t.float :derived_estimated_hours
       t.date :start_date
-      t.integer :parent_id
-      t.integer :responsible_id
-
-      t.index [:journal_id]
+      t.bigint :parent_id
+      t.bigint :responsible_id
+      t.boolean :schedule_manually, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
     end
     # rubocop:enable Metrics/AbcSize
   end

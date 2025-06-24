@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -30,11 +32,11 @@ require_relative "base"
 
 class Tables::Workflows < Tables::Base
   def self.table(migration)
-    create_table migration do |t|
-      t.integer :type_id, default: 0, null: false
-      t.integer :old_status_id, default: 0, null: false
-      t.integer :new_status_id, default: 0, null: false
-      t.integer :role_id, default: 0, null: false
+    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+      t.bigint :type_id, null: false
+      t.bigint :old_status_id, null: false
+      t.bigint :new_status_id, null: false
+      t.bigint :role_id, null: false
       t.boolean :assignee, default: false, null: false
       t.boolean :author, default: false, null: false
 

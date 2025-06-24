@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -41,6 +43,7 @@ class Tables::DelayedJobs < Tables::Base
       t.string :locked_by               # Who is working on this object (if locked)
       t.timestamps null: true
       t.string :queue
+      t.string :cron
 
       t.index %i[priority run_at], name: "delayed_jobs_priority"
     end

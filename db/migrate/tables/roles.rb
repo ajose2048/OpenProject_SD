@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -35,6 +37,9 @@ class Tables::Roles < Tables::Base
       t.integer :position, default: 1
       t.boolean :assignable, default: true
       t.integer :builtin, default: 0, null: false
+      t.string :type, limit: 30, default: "Role"
+
+      t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: true
     end
   end
 end

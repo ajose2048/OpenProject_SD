@@ -54,10 +54,6 @@ class ExtendJobStatus < ActiveRecord::Migration[6.0]
           change_column_default :delayed_job_statuses, :updated_at, -> { "CURRENT_TIMESTAMP" }
         end
       end
-
-      # Now that we have user reference on job status
-      # we don't need it on export
-      remove_reference :work_package_exports, :user
     end
   end
 end

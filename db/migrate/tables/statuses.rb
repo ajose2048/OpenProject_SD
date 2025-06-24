@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -36,6 +38,9 @@ class Tables::Statuses < Tables::Base
       t.boolean :is_default, default: false, null: false
       t.integer :position, default: 1
       t.integer :default_done_ratio
+      t.timestamps precision: nil
+      t.belongs_to :color
+      t.boolean :is_readonly, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
 
       t.index :is_closed, name: "index_statuses_on_is_closed"
       t.index :is_default, name: "index_statuses_on_is_default"

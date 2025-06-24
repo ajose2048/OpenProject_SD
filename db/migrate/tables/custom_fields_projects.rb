@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -29,14 +31,10 @@
 require_relative "base"
 
 class Tables::CustomFieldsProjects < Tables::Base
-  def self.id_options
-    { id: false }
-  end
-
   def self.table(migration)
-    create_table migration do |t|
-      t.integer :custom_field_id, default: 0, null: false
-      t.integer :project_id, default: 0, null: false
+    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+      t.bigint :custom_field_id, null: false
+      t.bigint :project_id, null: false
 
       t.index %i[custom_field_id project_id],
               name: "index_custom_fields_projects_on_custom_field_id_and_project_id"
