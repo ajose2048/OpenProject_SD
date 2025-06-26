@@ -556,6 +556,7 @@ To avoid data loss, dump your database before tearing anything down.
 1. Start your current environment with the existing database and backend images. Make sure the database service is running normally.
 2. Create a database dump using a PostgreSQL-compatible tool such as `pg_dump` or `pg_dumpall`. This ensures you have a consistent export of your data before making any destructive changes.
 3. Copy the resulting dump file from inside the database container to your local machine, so it remains accessible after removing the Docker volumes.
+> Copying backup to the local machine:
 ```shell
 docker compose exec -T <db-container-name> pg_dump -U <db-user> <db-name> > openproject_backup.sql
 ```
@@ -568,8 +569,8 @@ docker compose exec -T <db-container-name> pg_dumpall -U <db-user> <db-name> > o
 6. Rebuild the backend image to ensure it’s aligned with the current code and dependency versions.
 7. Start only the database service, allowing it to initialize with a clean or migrated volume, depending on your setup.
 8. Copy your previously saved database dump back into the container and restore it into the PostgreSQL instance or load the dump from local machine. This will rehydrate the new database with your old data.
+> Copying backup from the local machine:
 ```shell
-# copying backup from the local machine:
 docker compose exec -T <db-container-name> psql -U <db-user> <db-name> < openproject_backup.sql
 ```
 9. Start the remaining services (backend, frontend, etc.) using the standard setup process. The stack should now function as expected, with your previous data restored and the environment updated.
