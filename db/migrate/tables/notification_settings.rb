@@ -35,11 +35,9 @@ class Tables::NotificationSettings < Tables::Base
     create_table migration do |t|
       t.belongs_to :project, null: true, index: true, foreign_key: true
       t.belongs_to :user, null: false, index: true, foreign_key: true
-      t.integer :channel, limit: 1
       t.boolean :watched, default: false
       t.boolean :involved, default: false
       t.boolean :mentioned, default: false
-      t.boolean :all, default: false
 
       t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }
 
@@ -52,17 +50,24 @@ class Tables::NotificationSettings < Tables::Base
       t.boolean :work_package_processed, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :work_package_prioritized, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :work_package_scheduled, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :news_added, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :news_commented, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :document_added, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :forum_messages, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :wiki_page_added, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :wiki_page_updated, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :membership_added, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :membership_updated, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
 
-      t.index %i[user_id channel],
+      t.index %i[user_id],
               unique: true,
               where: "project_id IS NULL",
               name: "index_notification_settings_unique_project_null"
 
-      t.index %i[user_id project_id channel],
+      t.index %i[user_id project_id],
               unique: true,
               where: "project_id IS NOT NULL",
               name: "index_notification_settings_unique_project"
-      t.index :all
     end
   end
 end

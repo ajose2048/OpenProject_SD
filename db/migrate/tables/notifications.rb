@@ -35,21 +35,19 @@ class Tables::Notifications < Tables::Base
     create_table migration do |t|
       t.text :subject
       t.boolean :read_ian, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
-      t.boolean :read_mail, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
-      t.integer :reason_ian, limit: 1
+      t.integer :reason, limit: 1
 
       t.references :recipient, null: false, index: true, foreign_key: { to_table: :users }
       t.references :actor, null: true, foreign_key: { to_table: :users }
 
       t.references :resource, polymorphic: true, null: false
       t.references :project
-      t.references :journal, index: false
+      t.references :journal, foreign_key: true
 
       t.timestamps precision: nil
 
-      t.boolean :read_mail_digest, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
-      t.integer :reason_mail, limit: 1
-      t.integer :reason_mail_digest, limit: 1
+      t.boolean :mail_reminder_sent, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :mail_alert_sent, default: nil, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
     end
   end
 end

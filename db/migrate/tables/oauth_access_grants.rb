@@ -30,7 +30,7 @@
 
 require_relative "base"
 
-class Tables::OauthAccessGrants < Tables::Base
+class Tables::OAuthAccessGrants < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.references :resource_owner, null: false

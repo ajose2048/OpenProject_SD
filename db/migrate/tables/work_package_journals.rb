@@ -52,6 +52,7 @@ class Tables::WorkPackageJournals < Tables::Base
       t.bigint :parent_id
       t.bigint :responsible_id
       t.boolean :schedule_manually, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.integer :duration
     end
     # rubocop:enable Metrics/AbcSize
   end

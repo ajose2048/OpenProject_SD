@@ -36,7 +36,22 @@ class Tables::UserPreferences < Tables::Base
       t.bigint :user_id, null: false
       t.jsonb :settings, default: {}
 
-      t.index :user_id, name: "index_user_preferences_on_user_id"
+      t.index :user_id,
+              name: "index_user_preferences_on_user_id"
+      t.index "(settings->'daily_reminders'->'enabled')",
+              using: :gin,
+              name: "index_user_prefs_settings_daily_reminders_enabled"
+      t.index "(settings->'daily_reminders'->'times')",
+              using: :gin,
+              name: "index_user_prefs_settings_daily_reminders_times"
+      t.index "(settings->'time_zone')",
+              using: :gin,
+              name: "index_user_prefs_settings_time_zone"
+      t.index "(settings->'workdays')",
+              using: :gin,
+              name: "index_user_prefs_settings_workdays"
+      t.index "((user_preferences.settings->'pause_reminders'->>'enabled')::boolean)",
+              name: "index_user_prefs_settings_pause_reminders_enabled"
     end
   end
 end

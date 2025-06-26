@@ -54,6 +54,8 @@ class Tables::WorkPackages < Tables::Base
       t.belongs_to :responsible
       t.boolean :schedule_manually, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.bigint :parent_id, null: true, index: true
+      t.integer :duration
+      t.boolean :ignore_non_working_days, default: true, null: false
 
       t.index :type_id
       t.index :status_id

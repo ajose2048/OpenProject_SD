@@ -37,7 +37,7 @@ class Tables::Queries < Tables::Base
       t.string :name, default: "", null: false
       t.text :filters
       t.bigint :user_id, null: false
-      t.boolean :is_public, default: false, null: false
+      t.boolean :public, default: false, null: false
       t.text :column_names
       t.text :sort_criteria
       t.string :group_by
@@ -49,8 +49,9 @@ class Tables::Queries < Tables::Base
       t.text :highlighting_mode
       t.text :highlighted_attributes
       t.timestamps precision: nil, null: true
-      t.boolean :hidden, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.text :display_representation
+      t.boolean :starred, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :include_subprojects, null: false, default: nil
 
       t.index :project_id, name: "index_queries_on_project_id"
       t.index :user_id, name: "index_queries_on_user_id"

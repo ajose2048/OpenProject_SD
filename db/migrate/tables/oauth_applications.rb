@@ -30,7 +30,7 @@
 
 require_relative "base"
 
-class Tables::OauthApplications < Tables::Base
+class Tables::OAuthApplications < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.string :name, null: false
@@ -47,6 +47,7 @@ class Tables::OauthApplications < Tables::Base
       t.foreign_key :users, column: :owner_id, on_delete: :nullify
       # Allow to map a user to use for client credentials auth flow
       t.foreign_key :users, column: :client_credentials_user_id, on_delete: :nullify
+      t.references :integration, polymorphic: true
 
       t.index :uid, unique: true
       t.index %i[owner_id owner_type]
