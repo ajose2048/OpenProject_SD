@@ -99,6 +99,9 @@ en:
     units: "Units"
     valid_from: "Valid from"
     fixed_date: "Fixed date"
+    entity: Entity
+    entity_id: Entity
+    entity_gid: Entity
 
   button_add_rate: "Add rate"
   button_log_costs: "Log unit costs"
