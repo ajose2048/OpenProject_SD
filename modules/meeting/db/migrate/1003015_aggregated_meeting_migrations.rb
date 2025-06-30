@@ -127,7 +127,6 @@ class AggregatedMeetingMigrations < ActiveRecord::Migration[8.0]
         t.timestamps
       end
 
-      ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.datetime_type = :timestamp
       create_table :meeting_agenda_items do |t|
         t.references :meeting, foreign_key: true
         t.references :author, foreign_key: { to_table: :users }
@@ -135,16 +134,16 @@ class AggregatedMeetingMigrations < ActiveRecord::Migration[8.0]
         t.text :notes
         t.integer :position
         t.integer :duration_in_minutes
-        t.datetime :start_time, precision: nil
-        t.datetime :end_time, precision: nil
-        t.timestamps precision: nil
+        t.timestamp :start_time, precision: nil
+        t.timestamp :end_time, precision: nil
+        t.timestamp :created_at, precision: nil, null: false
+        t.timestamp :updated_at, precision: nil, null: false
         t.references :work_package, index: true
         t.integer :item_type, default: 0, limit: 1
         t.integer :lock_version, default: 0, null: false
         t.references :presenter, foreign_key: { to_table: :users }, index: true
         t.references :meeting_section
       end
-      ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.datetime_type = :timestamptz
 
       create_table :meeting_agenda_item_journals do |t|
         t.integer :journal_id

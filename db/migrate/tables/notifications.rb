@@ -42,7 +42,7 @@ class Tables::Notifications < Tables::Base
 
       t.references :resource, polymorphic: true, null: false
       t.references :project
-      t.references :journal, foreign_key: true
+      t.references :journal, foreign_key: { on_delete: :cascade }
 
       t.timestamps precision: nil
 

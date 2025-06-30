@@ -33,11 +33,11 @@ require_relative "base"
 class Tables::CustomFieldsProjects < Tables::Base
   def self.table(migration)
     create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
-      t.bigint :custom_field_id, null: false
-      t.bigint :project_id, null: false
+      t.references :custom_field, null: false, index: false, foreign_key: { on_delete: :cascade, on_update: :cascade }
+      t.references :project, null: false, index: false, foreign_key: { on_delete: :cascade, on_update: :cascade }
 
       t.index %i[custom_field_id project_id],
-              name: "index_custom_fields_projects_on_custom_field_id_and_project_id"
+              unique: true
     end
   end
 end

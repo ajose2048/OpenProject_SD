@@ -48,7 +48,7 @@ class Tables::CustomFields < Tables::Base
       t.boolean :visible, default: true, null: false
       t.boolean :multi_value, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.text :default_value
-      t.string :name, limit: nil, default: "NULL"
+      t.string :name, limit: nil, default: nil
       t.datetime :created_at, precision: nil
       t.datetime :updated_at, precision: nil
       t.boolean :content_right_to_left, default: false # rubocop:disable Rails/ThreeStateBooleanColumn

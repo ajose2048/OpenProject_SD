@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -26,12 +28,13 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class AddRecaptchaEntries < ActiveRecord::Migration[5.2]
-  def change
-    create_table :recaptcha_entries, id: :integer do |t|
-      t.references :user, index: true, foreign_key: { on_delete: :cascade }
-      t.timestamps
-      t.integer :version, null: false
+require_relative "base"
+
+class Tables::WikiPageJournals < Tables::Base
+  def self.table(migration)
+    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+      t.bigint :author_id
+      t.text :text, limit: (1.gigabyte - 1)
     end
   end
 end

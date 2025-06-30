@@ -35,7 +35,7 @@ class Tables::WorkPackageJournals < Tables::Base
   def self.table(migration)
     create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
       t.bigint :type_id, null: false
-      t.bigint :project_id, null: false
+      t.bigint :project_id, null: false, index: true
       t.string :subject, default: nil, null: false
       t.text :description
       t.date :due_date

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,19 +26,34 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class RemoveNotNullConstraintForStorageHost < ActiveRecord::Migration[7.0]
+require Rails.root.join("db/migrate/migration_utils/migration_squasher").to_s
+# This migration aggregates the migrations detailed in MIGRATION_FILES
+class AggregatedRecaptchaMigrations < ActiveRecord::Migration[8.0]
+  MIGRATION_FILES = %w[
+    20190905130336_add_recaptcha_entries
+  ].freeze
+
   def up
-    change_column :storages, :host, :string, null: true
-    change_column :oauth_clients, :client_secret, :string, null: true
+    Migration::MigrationSquasher.squash(migrations) do
+      create_table :recaptcha_entries, id: :integer do |t|
+        t.references :user, index: true, foreign_key: { on_delete: :cascade }
+        t.timestamps precision: nil
+        t.integer :version, null: false
+      end
+    end
   end
 
   def down
-    execute 'DELETE FROM "storages" WHERE "storages"."host" IS NULL'
-    change_column :storages, :host, :string, null: false
+    drop_table :recaptcha_entries
+  end
 
-    ::OAuthClient.where(client_secret: nil).delete_all
-    change_column :oauth_clients, :client_secret, :string, null: false
+  private
+
+  def migrations
+    MIGRATION_FILES.map do |m|
+      m.gsub(/_.*\z/, "")
+    end
   end
 end

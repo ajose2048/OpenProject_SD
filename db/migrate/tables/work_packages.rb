@@ -34,22 +34,22 @@ class Tables::WorkPackages < Tables::Base
   # rubocop:disable Metrics/AbcSize
   def self.table(migration)
     create_table migration do |t|
-      t.bigint :type_id, null: false
-      t.belongs_to :project, null: false, foreign_key: true
+      t.references :type, null: false, index: true, foreign_key: { on_delete: :cascade, on_update: :cascade }
+      t.references :project, null: false, foreign_key: { on_delete: :cascade, on_update: :cascade }
       t.string :subject, default: "", null: false
       t.text :description
-      t.date :due_date
-      t.bigint :category_id
-      t.bigint :status_id, null: false
-      t.bigint :assigned_to_id
+      t.date :due_date, index: true
+      t.bigint :category_id, index: true
+      t.references :status, null: false, index: true, foreign_key: { on_delete: :cascade, on_update: :cascade }
+      t.bigint :assigned_to_id, index: true
       t.bigint :priority_id, null: true
-      t.bigint :version_id
-      t.bigint :author_id, null: false
+      t.bigint :version_id, index: true
+      t.bigint :author_id, null: false, index: true
       t.integer :lock_version, default: 0, null: false
       t.integer :done_ratio, default: 0, null: false
       t.float :estimated_hours
-      t.timestamps precision: nil, null: true
-      t.date :start_date
+      t.timestamps precision: nil, null: true, index: true
+      t.date :start_date, index: true
       t.belongs_to :responsible
       t.float :derived_estimated_hours
       t.boolean :schedule_manually, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
@@ -57,14 +57,8 @@ class Tables::WorkPackages < Tables::Base
       t.integer :duration
       t.boolean :ignore_non_working_days, default: false, null: false
 
-      t.index :type_id
-      t.index :status_id
-      t.index :category_id
-      t.index :author_id
-      t.index :assigned_to_id
-      t.index :created_at
-      t.index :version_id
-      t.index :updated_at
+      # t.index :created_at
+      # t.index :updated_at
       t.index %i[project_id updated_at]
       t.index :schedule_manually, where: :schedule_manually
 

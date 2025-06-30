@@ -37,13 +37,15 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
 
   @tables = [
     Tables::Projects,
+    Tables::Colors,
+    Tables::Types,
+    Tables::Statuses,
     Tables::WorkPackages,
     Tables::Users,
     Tables::GroupUsers,
     Tables::Categories,
     Tables::Relations,
     Tables::WorkPackageHierarchies,
-    Tables::Statuses,
     Tables::Sessions,
     Tables::Announcements,
     Tables::Attachments,
@@ -62,7 +64,7 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::ProjectJournals,
     Tables::MessageJournals,
     Tables::NewsJournals,
-    Tables::WikiContentJournals,
+    Tables::WikiPageJournals,
     Tables::ChangesetJournals,
     Tables::AttachmentJournals,
     Tables::AttachableJournals,
@@ -76,17 +78,14 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::MemberRoles,
     Tables::Members,
     Tables::News,
-    Tables::Colors,
     Tables::ProjectsTypes,
     Tables::Queries,
-    Tables::Types,
     Tables::Settings,
     Tables::Tokens,
     Tables::UserPreferences,
     Tables::UserPasswords,
     Tables::Versions,
     Tables::Watchers,
-    Tables::WikiContents,
     Tables::WikiPages,
     Tables::WikiRedirects,
     Tables::Wikis,
@@ -305,23 +304,24 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
       20221202130039_fill_project_journals_with_existing_data
       20221213092910_remove_default_values_from_journal_tables_definition
       20230508150835_copy_project_status_into_projects_and_journals
+      20230105073117_remove_renamed_date_alert_job
+      20230105134940_work_package_date_indices
+      20230130134630_add_index_for_work_package_journals_project_id
+      20230306083203_non_null_data_reference_on_journals
+      20230309104056_unique_index_on_custom_fields_projects
+      20230314093106_add_update_delete_cascade_to_work_packages_project_id
+      20230314165213_add_foreign_keys_to_work_packages
+      20230315103437_add_foreign_keys_to_workflows
+      20230315183431_add_foreign_keys_to_projects_types
+      20230315184533_add_foreign_keys_to_custom_fields_projects
+      20230322135932_merge_wiki_content_into_page
+      20240206085104_remove_enums
       20240408132459_rename_delay_to_lag
       20240410060041_remove_virtual_delay_column
       20240620115412_add_project_attribute_roles
       20240917105829_add_primary_key_to_custom_fields_projects
     ]
 
-    # 20230105073117_remove_renamed_date_alert_job
-    # 20230105134940_work_package_date_indices
-    # 20230130134630_add_index_for_work_package_journals_project_id
-    # 20230306083203_non_null_data_reference_on_journals
-    # 20230309104056_unique_index_on_custom_fields_projects
-    # 20230314093106_add_update_delete_cascade_to_work_packages_project_id
-    # 20230314165213_add_foreign_keys_to_work_packages
-    # 20230315103437_add_foreign_keys_to_workflows
-    # 20230315183431_add_foreign_keys_to_projects_types
-    # 20230315184533_add_foreign_keys_to_custom_fields_projects
-    # 20230322135932_merge_wiki_content_into_page
     # 20230328154645_add_gin_trgm_index_on_journals_and_custom_values
     # 20230531093004_remove_default_from_query_name
     # 20230606083221_add_cause_to_journal
@@ -372,7 +372,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     # 20240131130134_fix_inherited_group_memberships
     # 20240131130149_enable_gantt_module_for_all_projects
     # 20240201115019_add_gantt_module_to_default_modules
-    # 20240206085104_remove_enums
     # 20240206173841_fix_untranslated_work_package_roles
     # 20240207075946_add_status_to_attachment
     # 20240208100316_enable_required_project_custom_fields_in_all_projects

@@ -110,7 +110,7 @@ class AggregatedCostsMigrations < ActiveRecord::Migration[8.0]
       end
 
       create_table :time_entry_journals do |t|
-        t.bigint :project_id, null: false
+        t.bigint :project_id, null: false, index: true
         t.bigint :user_id, null: false
         t.bigint :work_package_id
         t.float :hours, null: true

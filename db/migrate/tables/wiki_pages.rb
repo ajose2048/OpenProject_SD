@@ -39,7 +39,10 @@ class Tables::WikiPages < Tables::Base
       t.boolean :protected, default: false, null: false
       t.bigint :parent_id
       t.string :slug, null: false
-      t.datetime :updated_at, precision: nil, null: false
+      t.datetime :updated_at, precision: nil, null: false, index: true
+      t.references :author, index: true, null: false, foreign_key: { to_table: :users }
+      t.text :text, limit: 16.megabytes
+      t.integer :lock_version, null: false
 
       t.index %i[wiki_id slug], name: "wiki_pages_wiki_id_slug", unique: true
       t.index :parent_id, name: "index_wiki_pages_on_parent_id"

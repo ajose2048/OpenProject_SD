@@ -39,7 +39,7 @@ class Tables::Journals < Tables::Base
       t.datetime :created_at, precision: nil, null: false
       t.integer :version, default: 0, null: false
       t.datetime :updated_at, precision: nil, default: -> { "CURRENT_TIMESTAMP" }
-      t.references :data, polymorphic: true, index: false
+      t.references :data, polymorphic: true, index: false, null: false
 
       t.index :journable_id
       t.index :journable_type
