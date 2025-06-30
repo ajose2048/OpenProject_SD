@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,17 +26,10 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class CreateStoragesFileLinkJournals < ActiveRecord::Migration[7.0]
-  def change
-    # rubocop:disable Rails/CreateTableWithTimestamps
-    create_table :storages_file_links_journals do |t|
-      t.belongs_to :journal, null: false, foreign_key: true
-      t.belongs_to :file_link, null: false
+require_relative "base"
 
-      t.string :link_name, null: false
-    end
-    # rubocop:enable Rails/CreateTableWithTimestamps
-  end
+class Extensions::BtreeGist < Extensions::Base
+  extension "btree_gist"
 end

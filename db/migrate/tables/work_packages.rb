@@ -31,8 +31,7 @@
 require_relative "base"
 
 class Tables::WorkPackages < Tables::Base
-  # rubocop:disable Metrics/AbcSize
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.references :type, null: false, index: true, foreign_key: { on_delete: :cascade, on_update: :cascade }
       t.references :project, null: false, foreign_key: { on_delete: :cascade, on_update: :cascade }
@@ -56,6 +55,7 @@ class Tables::WorkPackages < Tables::Base
       t.bigint :parent_id, null: true, index: true
       t.integer :duration
       t.boolean :ignore_non_working_days, default: false, null: false
+      t.float :derived_remaining_hours
 
       # t.index :created_at
       # t.index :updated_at
@@ -65,5 +65,4 @@ class Tables::WorkPackages < Tables::Base
       t.check_constraint "due_date >= start_date", name: "work_packages_due_larger_start_date"
     end
   end
-  # rubocop:enable Metrics/AbcSize
 end

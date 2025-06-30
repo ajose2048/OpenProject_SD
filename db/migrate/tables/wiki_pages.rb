@@ -31,7 +31,7 @@
 require_relative "base"
 
 class Tables::WikiPages < Tables::Base
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.bigint :wiki_id, null: false
       t.string :title, null: false

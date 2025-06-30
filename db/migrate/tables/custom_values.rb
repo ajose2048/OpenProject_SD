@@ -40,6 +40,9 @@ class Tables::CustomValues < Tables::Base
 
       t.index :custom_field_id, name: "index_custom_values_on_custom_field_id"
       t.index %i[customized_type customized_id], name: "custom_values_customized"
+      t.index :value,
+              using: "gin",
+              opclass: :gin_trgm_ops
     end
   end
 end

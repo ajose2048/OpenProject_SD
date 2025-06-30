@@ -43,6 +43,7 @@ class AggregatedStoragesMigrations < ActiveRecord::Migration[8.0]
     20230512153303_change_storage_provider_fields_default
     20230517075214_add_automatic_to_project_folder_modes
     20230601082746_create_last_project_folders
+    20230713144232_create_storages_file_link_journals
     20230721123022_remove_project_folder_mode_default
     20230802085026_rename_projects_storages_table
     20230824130730_remove_not_null_constraint_for_storage_host
@@ -52,6 +53,8 @@ class AggregatedStoragesMigrations < ActiveRecord::Migration[8.0]
     20231208143303_add_health_checked_at_to_storages
     20240405135016_update_access_management_of_configured_one_drive_storages
     20240610130953_rename_manage_storages_in_project_permission
+    20230725165505_add_storage_name_to_storages_file_links_journals
+    20230731153909_add_file_link_journals_to_existing_containers
   ].freeze
 
   def up # rubocop:disable Metrics/AbcSize
@@ -125,6 +128,13 @@ class AggregatedStoragesMigrations < ActiveRecord::Migration[8.0]
 
         t.check_constraint("mode IN ('inactive', 'manual', 'automatic')",
                            name: "last_project_folders_mode_check")
+      end
+
+      create_table :storages_file_links_journals do |t|
+        t.belongs_to :journal, null: false, foreign_key: true
+        t.belongs_to :file_link, null: false
+        t.string :link_name, null: false
+        t.string :storage_name
       end
     end
   end

@@ -34,7 +34,7 @@ class Tables::Queries < Tables::Base
   def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.bigint :project_id
-      t.string :name, default: "", null: false
+      t.string :name, null: false
       t.text :filters
       t.bigint :user_id, null: false
       t.boolean :public, default: false, null: false

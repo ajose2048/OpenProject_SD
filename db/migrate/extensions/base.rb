@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,39 +26,35 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class AddDerivedRemainingHoursToWorkPackages < ActiveRecord::Migration[7.0]
-  def change
-    add_column :work_packages, :derived_remaining_hours, :float
-    add_column :work_package_journals, :derived_remaining_hours, :float
+module Extensions; end
 
-    reversible do |change|
-      change.up do
-        migrate_to_derived_remaining_hours!
-      end
-
-      change.down do
-        rollback_from_derived_remaining_hours!
-      end
+class Extensions::Base
+  class << self
+    def extension(name)
+      @extension = name
     end
-  end
 
-  def work_packages_to_update
-    WorkPackage.where.not(id: WorkPackage.leaves)
-  end
+    def module_text(text)
+      @module_text = text
+    end
 
-  def migrate_to_derived_remaining_hours!
-    scope = work_packages_to_update
-              .where.not(remaining_hours: nil)
-    scope.update_all("derived_remaining_hours = remaining_hours, remaining_hours = NULL")
-  end
+    def create(migration)
+      migration.execute("CREATE EXTENSION IF NOT EXISTS #{@extension} WITH SCHEMA pg_catalog;")
+    rescue StandardError => e
+      raise unless e.message.include?(@extension)
 
-  def journal_user = SystemUser.first
+      warn <<~MESSAGE
 
-  def rollback_from_derived_remaining_hours!
-    scope = work_packages_to_update
-              .where.not(derived_remaining_hours: nil)
-    scope.update_all("remaining_hours = derived_remaining_hours")
+
+        \e[33mWARNING:\e[0m Could not find the `#{@extension}` extension for PostgreSQL.
+        Please install the postgresql-contrib module for your PostgreSQL installation and re-run the migrations.
+        #{@module_text}
+
+      MESSAGE
+
+      raise e
+    end
   end
 end

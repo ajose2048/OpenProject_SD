@@ -31,6 +31,7 @@ require Rails.root.join("db/migrate/migration_utils/migration_squasher").to_s
 class AggregatedBacklogsMigrations < ActiveRecord::Migration[8.0]
   MIGRATION_FILES = %w[
     20180323151208_to_v710_aggregated_backlogs_migrations
+    20230717104700_drop_export_card_configurations
   ].freeze
 
   def up # rubocop:disable Metrics/AbcSize
@@ -40,8 +41,10 @@ class AggregatedBacklogsMigrations < ActiveRecord::Migration[8.0]
         t.bigint :version_id
         t.integer :display
         t.timestamps precision: nil, null: false
+
+        t.index %i[project_id version_id],
+                name: "index_version_settings_on_project_id_and_version_id"
       end
-      add_index :version_settings, %i[project_id version_id], name: "index_version_settings_on_project_id_and_version_id"
 
       create_table :done_statuses_for_project, id: false do |t|
         t.bigint :project_id

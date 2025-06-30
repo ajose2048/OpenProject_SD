@@ -34,21 +34,32 @@ class Tables::Journals < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.references :journable, polymorphic: true, index: false
-      t.bigint :user_id, null: false
+      t.bigint :user_id, null: false, index: true
       t.text :notes, null: true
-      t.datetime :created_at, precision: nil, null: false
+      t.datetime :created_at, precision: nil, null: false, index: true
       t.integer :version, default: 0, null: false
       t.datetime :updated_at, precision: nil, default: -> { "CURRENT_TIMESTAMP" }
       t.references :data, polymorphic: true, index: false, null: false
+      t.jsonb :cause, default: {}
+      t.tstzrange :validity_period
 
       t.index :journable_id
       t.index :journable_type
-      t.index :created_at
-      t.index :user_id
       t.index %i[journable_type journable_id version],
               unique: true
       t.index %i[data_id data_type],
               unique: true
+      t.index :notes,
+              using: "gin",
+              opclass: :gin_trgm_ops
+
+      t.check_constraint "NOT isempty(validity_period) AND validity_period IS NOT NULL",
+                         name: "journals_validity_period_not_empty"
+
+      t.exclusion_constraint "journable_id WITH =, journable_type WITH =, validity_period WITH &&",
+                             name: "non_overlapping_journals_validity_periods",
+                             using: :gist,
+                             deferrable: :immediate
     end
   end
 end

@@ -34,7 +34,7 @@ class Tables::News < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.bigint :project_id
-      t.string :title, limit: 60, default: "", null: false
+      t.string :title, default: "", null: false
       t.string :summary, default: ""
       t.text :description
       t.bigint :author_id, null: false

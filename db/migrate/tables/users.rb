@@ -42,7 +42,7 @@ class Tables::Users < Tables::Base
       t.integer :status, default: 1, null: false
       t.datetime :last_login_on, precision: nil
       t.string :language, limit: 5, default: ""
-      t.bigint :auth_source_id
+      t.references :ldap_auth_source, index: true
       t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: true
       t.string :type
       t.string :identity_url
@@ -52,7 +52,6 @@ class Tables::Users < Tables::Base
       t.datetime :last_failed_login_on, precision: nil, null: true
       t.datetime :consented_at, precision: nil
 
-      t.index %i[auth_source_id], name: "index_users_on_auth_source_id"
       t.index %i[id type], name: "index_users_on_id_and_type"
       t.index %i[type], name: "index_users_on_type"
       t.index %i[type login], length: { type: 255, login: 255 }

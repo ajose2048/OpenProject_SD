@@ -34,7 +34,7 @@ class Tables::Categories < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.bigint :project_id, null: false
-      t.string :name, limit: 256, null: false, default: ""
+      t.string :name, null: false, default: ""
       t.bigint :assigned_to_id
       t.timestamps precision: nil
 

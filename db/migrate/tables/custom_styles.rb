@@ -39,6 +39,7 @@ class Tables::CustomStyles < Tables::Base
       t.string :touch_icon
       t.string :theme, default: OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME
       t.string :theme_logo, default: nil
+      t.string :export_logo, default: nil
     end
   end
 end

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,21 +26,11 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class AddFileLinkJournalsToExistingContainers < ActiveRecord::Migration[7.0]
-  def up
-    SystemUser.reset_column_information
-    system_user = SystemUser.first
-    containers = Storages::FileLink.includes(:container).map(&:container).uniq.compact
+require_relative "base"
 
-    containers.each do |container|
-      next unless container.class.journaled?
-
-      Journals::CreateService.new(container, system_user)
-                             .call(cause: Journal::CausedBySystemUpdate.new(feature: "file_links_journal"))
-    end
-  end
-
-  def down; end
+class Extensions::PgTrgm < Extensions::Base
+  extension "pg_trgm"
+  module_text "Read more about the contrib module at `https://www.postgresql.org/docs/current/contrib.html`."
 end

@@ -54,7 +54,7 @@ class AggregatedLdapGroupsMigrations < ActiveRecord::Migration[8.0]
         t.string :name
         t.string :group_name_attribute
         t.string :filter_string
-        t.references :auth_source
+        t.references :ldap_auth_source
 
         t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }
 
@@ -64,7 +64,7 @@ class AggregatedLdapGroupsMigrations < ActiveRecord::Migration[8.0]
 
       create_table :ldap_groups_synchronized_groups do |t|
         t.references :group
-        t.references :auth_source
+        t.references :ldap_auth_source
 
         t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }
 

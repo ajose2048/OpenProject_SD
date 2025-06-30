@@ -29,11 +29,17 @@
 # ++
 
 Dir[Rails.root.join("db/migrate/tables/*.rb").to_s].each { |file| require file }
+Dir[Rails.root.join("db/migrate/extensions/*.rb").to_s].each { |file| require file }
 
 # This migration aggregates a set of former migrations
 class AggregatedMigrations < ActiveRecord::Migration[8.0]
   class IncompleteMigrationsError < ::StandardError
   end
+
+  @extensions = [
+    Extensions::BtreeGist,
+    Extensions::PgTrgm
+  ]
 
   @tables = [
     Tables::Projects,
@@ -49,7 +55,7 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::Sessions,
     Tables::Announcements,
     Tables::Attachments,
-    Tables::AuthSources,
+    Tables::LdapAuthSources,
     Tables::Forums,
     Tables::Messages,
     Tables::CustomFields,
@@ -120,6 +126,10 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
 
   def self.tables
     @tables
+  end
+
+  def self.extensions
+    @extensions
   end
 
   def self.migrations
@@ -315,6 +325,17 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
       20230315183431_add_foreign_keys_to_projects_types
       20230315184533_add_foreign_keys_to_custom_fields_projects
       20230322135932_merge_wiki_content_into_page
+      20230328154645_add_gin_trgm_index_on_journals_and_custom_values
+      20230531093004_remove_default_from_query_name
+      20230606083221_add_cause_to_journal
+      20230608151123_add_validity_period_to_journals
+      20230613155001_add_export_logo_to_custom_style
+      20230718084649_add_create_user_permission_to_roles
+      20230726061920_rename_auth_source_to_ldap_auth_source
+      20230726112130_remove_type_from_ldap_auth_sources
+      20230803113215_add_indices_to_work_package_journals
+      20230808080001_remove_some_string_length_constraints
+      20230808140921_add_derived_remaining_hours_to_work_packages
       20240206085104_remove_enums
       20240408132459_rename_delay_to_lag
       20240410060041_remove_virtual_delay_column
@@ -322,21 +343,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
       20240917105829_add_primary_key_to_custom_fields_projects
     ]
 
-    # 20230328154645_add_gin_trgm_index_on_journals_and_custom_values
-    # 20230531093004_remove_default_from_query_name
-    # 20230606083221_add_cause_to_journal
-    # 20230608151123_add_validity_period_to_journals
-    # 20230613155001_add_export_logo_to_custom_style
-    # 20230713144232_create_storages_file_link_journals
-    # 20230717104700_drop_export_card_configurations
-    # 20230718084649_add_create_user_permission_to_roles
-    # 20230725165505_add_storage_name_to_storages_file_links_journals
-    # 20230726061920_rename_auth_source_to_ldap_auth_source
-    # 20230726112130_remove_type_from_ldap_auth_sources
-    # 20230731153909_add_file_link_journals_to_existing_containers
-    # 20230803113215_add_indices_to_work_package_journals
-    # 20230808080001_remove_some_string_length_constraints
-    # 20230808140921_add_derived_remaining_hours_to_work_packages
     # 20230810074642_add_optional_entity_to_members
     # 20230829151629_add_copy_work_packages_permission_to_roles
     # 20230905090205_add_share_workpackages_permission
@@ -450,6 +456,10 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
   # No migrations that this migration aggregates have already been
   # applied. In this case, run the aggregated migration.
   def run_aggregated_migrations
+    self.class.extensions.each do |extension|
+      extension.create(self)
+    end
+
     self.class.tables.each do |table|
       table.create(self)
     end

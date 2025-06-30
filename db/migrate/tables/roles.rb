@@ -33,7 +33,7 @@ require_relative "base"
 class Tables::Roles < Tables::Base
   def self.table(migration)
     create_table migration do |t|
-      t.string :name, limit: 30, default: "", null: false
+      t.string :name, default: "", null: false
       t.integer :position, default: 1
       t.integer :builtin, default: 0, null: false
       t.string :type, limit: 30, default: "Role"
