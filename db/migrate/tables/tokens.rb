@@ -33,7 +33,7 @@ require_relative "base"
 class Tables::Tokens < Tables::Base
   def self.table(migration)
     create_table migration do |t|
-      t.references :user, index: true
+      t.references :user, index: true, foreign_key: true
       t.string :type
       t.string :value, default: "", null: false, limit: 128
       t.datetime :created_at, precision: nil, null: false, default: -> { "CURRENT_TIMESTAMP" }

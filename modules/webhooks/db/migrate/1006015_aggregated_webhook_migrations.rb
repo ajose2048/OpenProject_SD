@@ -36,7 +36,7 @@ class AggregatedWebhookMigrations < ActiveRecord::Migration[8.0]
     20171219145752_create_webhook_logs
   ].freeze
 
-  def up
+  def up # rubocop:disable Metrics/AbcSize
     Migration::MigrationSquasher.squash(migrations) do
       create_table :webhooks_webhooks do |t|
         t.string :name

@@ -38,7 +38,7 @@ class Tables::Types < Tables::Base
       t.boolean :is_in_roadmap, default: true, null: false
       t.boolean :is_milestone, default: false, null: false
       t.boolean :is_default, default: false, null: false
-      t.belongs_to :color, index: { name: :index_types_on_color_id }
+      t.belongs_to :color, index: { name: :index_types_on_color_id }, foreign_key: { on_delete: :nullify }
       t.timestamps precision: nil, null: false
       t.boolean :is_standard, default: false, null: false
       t.text :attribute_groups

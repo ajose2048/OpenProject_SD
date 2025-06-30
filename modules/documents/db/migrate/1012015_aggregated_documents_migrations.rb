@@ -50,7 +50,7 @@ class AggregatedDocumentsMigrations < ActiveRecord::Migration[8.0]
       create_table :document_journals do |t|
         t.bigint :project_id, null: false
         t.bigint :category_id, null: false
-        t.string :title, limit: 60, default: "", null: false
+        t.string :title, limit: 60, default: nil, null: false
         t.text :description
       end
     end

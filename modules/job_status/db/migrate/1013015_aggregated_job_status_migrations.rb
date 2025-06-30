@@ -1,4 +1,6 @@
-#-- copyright
+# frozen_string_literal: true
+
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -24,36 +26,45 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class ExtendJobStatus < ActiveRecord::Migration[6.0]
-  # ALTER TYPE has to run outside transaction
-  disable_ddl_transaction!
+require Rails.root.join("db/migrate/migration_utils/migration_squasher").to_s
+# This migration aggregates the migrations detailed in MIGRATION_FILES
+class AggregatedJobStatusMigrations < ActiveRecord::Migration[8.0]
+  MIGRATION_FILES = %w[
+    20200422105623_add_job_status
+    20200610124259_extend_job_status
+    20240229133250_rename_delayed_job_statuses
+  ].freeze
 
-  def change
-    reversible do |dir|
-      dir.up do
-        execute <<-SQL.squish
-          ALTER TYPE delayed_job_status ADD VALUE IF NOT EXISTS 'cancelled';
-        SQL
-      end
-    end
-
-    ActiveRecord::Base.transaction do
-      remove_reference :delayed_job_statuses, :job
-
-      change_table :delayed_job_statuses do |t|
+  def up
+    Migration::MigrationSquasher.squash(migrations) do
+      create_table :job_statuses do |t|
+        t.references :reference,
+                     polymorphic: true,
+                     index: { unique: true, name: "index_job_statuses_on_reference_type_and_reference_id" }
+        t.string :message
+        t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }
+        t.string :status, default: "in_queue"
         t.references :user, index: true
         t.string :job_id, index: { unique: true }
         t.jsonb :payload
-      end
 
-      reversible do |dir|
-        dir.up do
-          change_column_default :delayed_job_statuses, :created_at, -> { "CURRENT_TIMESTAMP" }
-          change_column_default :delayed_job_statuses, :updated_at, -> { "CURRENT_TIMESTAMP" }
-        end
+        t.check_constraint("status IS NULL OR status IN ('in_queue', 'error', 'in_process', 'success', 'failure', 'cancelled')",
+                           name: "delayed_job_statuses_status_check")
       end
+    end
+  end
+
+  def down
+    drop_table :job_status
+  end
+
+  private
+
+  def migrations
+    MIGRATION_FILES.map do |m|
+      m.gsub(/_.*\z/, "")
     end
   end
 end

@@ -49,6 +49,8 @@ class Tables::AuthSources < Tables::Base
       t.timestamps precision: nil
       t.integer :tls_mode, default: 0, null: false
       t.text :filter_string, null: true
+      t.boolean :verify_peer, default: true, null: false
+      t.text :tls_certificate_string
 
       t.index %i[id type], name: "index_auth_sources_on_id_and_type"
     end

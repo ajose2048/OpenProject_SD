@@ -88,7 +88,7 @@ class GithubIntegrationModels < ActiveRecord::Migration[6.1]
       t.datetime :started_at
       t.datetime :completed_at
 
-      t.timestamps
+      t.timestamps precision: nil
     end
   end
   # rubocop:enable Metrics/AbcSize

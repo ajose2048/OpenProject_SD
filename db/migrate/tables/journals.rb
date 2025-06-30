@@ -31,22 +31,20 @@
 require_relative "base"
 
 class Tables::Journals < Tables::Base
-  def self.table(migration) # rubocop:disable Metrics/AbcSize
+  def self.table(migration)
     create_table migration do |t|
       t.references :journable, polymorphic: true, index: false
       t.bigint :user_id, null: false
-      t.text :notes
+      t.text :notes, null: true
       t.datetime :created_at, precision: nil, null: false
       t.integer :version, default: 0, null: false
       t.datetime :updated_at, precision: nil, default: -> { "CURRENT_TIMESTAMP" }
-      t.string :activity_type
       t.references :data, polymorphic: true, index: false
 
       t.index :journable_id
       t.index :journable_type
       t.index :created_at
       t.index :user_id
-      t.index :activity_type
       t.index %i[journable_type journable_id version],
               unique: true
       t.index %i[data_id data_type],

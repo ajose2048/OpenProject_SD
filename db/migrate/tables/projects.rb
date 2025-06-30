@@ -31,14 +31,14 @@
 require_relative "base"
 
 class Tables::Projects < Tables::Base
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.string :name, default: "", null: false
       t.text :description
       t.boolean :public, default: true, null: false
       t.bigint :parent_id
       t.timestamps precision: nil, null: true
-      t.string :identifier
+      t.string :identifier, null: false
       t.integer :lft
       t.integer :rgt
       t.boolean :active, default: true, null: false, index: true

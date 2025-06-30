@@ -35,9 +35,8 @@ class Tables::NotificationSettings < Tables::Base
     create_table migration do |t|
       t.belongs_to :project, null: true, index: true, foreign_key: true
       t.belongs_to :user, null: false, index: true, foreign_key: true
-      t.boolean :watched, default: false
-      t.boolean :involved, default: false
-      t.boolean :mentioned, default: false
+      t.boolean :watched, default: true # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :mentioned, default: true # rubocop:disable Rails/ThreeStateBooleanColumn
 
       t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }
 
@@ -58,6 +57,13 @@ class Tables::NotificationSettings < Tables::Base
       t.boolean :wiki_page_updated, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :membership_added, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :membership_updated, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
+
+      t.column :start_date, :integer, default: 1
+      t.column :due_date, :integer, default: 1
+      t.column :overdue, :integer, default: nil
+
+      t.column :assignee, :boolean, default: true, null: false
+      t.column :responsible, :boolean, default: true, null: false
 
       t.index %i[user_id],
               unique: true,

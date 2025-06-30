@@ -35,7 +35,7 @@ class Tables::WorkPackages < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.bigint :type_id, null: false
-      t.belongs_to :project, null: false
+      t.belongs_to :project, null: false, foreign_key: true
       t.string :subject, default: "", null: false
       t.text :description
       t.date :due_date
@@ -48,14 +48,14 @@ class Tables::WorkPackages < Tables::Base
       t.integer :lock_version, default: 0, null: false
       t.integer :done_ratio, default: 0, null: false
       t.float :estimated_hours
-      t.float :derived_estimated_hours
       t.timestamps precision: nil, null: true
       t.date :start_date
       t.belongs_to :responsible
+      t.float :derived_estimated_hours
       t.boolean :schedule_manually, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.bigint :parent_id, null: true, index: true
       t.integer :duration
-      t.boolean :ignore_non_working_days, default: true, null: false
+      t.boolean :ignore_non_working_days, default: false, null: false
 
       t.index :type_id
       t.index :status_id
@@ -67,6 +67,8 @@ class Tables::WorkPackages < Tables::Base
       t.index :updated_at
       t.index %i[project_id updated_at]
       t.index :schedule_manually, where: :schedule_manually
+
+      t.check_constraint "due_date >= start_date", name: "work_packages_due_larger_start_date"
     end
   end
   # rubocop:enable Metrics/AbcSize

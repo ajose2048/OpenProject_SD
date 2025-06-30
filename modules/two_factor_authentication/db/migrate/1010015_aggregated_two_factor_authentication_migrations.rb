@@ -39,7 +39,7 @@ class AggregatedTwoFactorAuthenticationMigrations < ActiveRecord::Migration[8.0]
     20230627133534_add_webauthn_fields_to_two_factor_table
   ].freeze
 
-  def up
+  def up # rubocop:disable Metrics/AbcSize
     Migration::MigrationSquasher.squash(migrations) do
       create_table :two_factor_authentication_devices do |t|
         t.string :type
@@ -71,8 +71,9 @@ class AggregatedTwoFactorAuthenticationMigrations < ActiveRecord::Migration[8.0]
 
         t.references :user, foreign_key: true
 
-        t.string :webauthn_external_id,  null: true,
-                                         index: { unique: true, name: "index_two_factor_authentication_devices_on_webauthn_external_id" }
+        t.string :webauthn_external_id,
+                 null: true,
+                 index: { unique: true, name: "index_two_factor_authentication_devices_on_webauthn_external_id" }
 
         t.string :webauthn_public_key, null: true
         t.bigint :webauthn_sign_count, null: false, default: 0

@@ -52,6 +52,7 @@ class Tables::Queries < Tables::Base
       t.text :display_representation
       t.boolean :starred, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :include_subprojects, null: false, default: nil
+      t.string :timestamps
 
       t.index :project_id, name: "index_queries_on_project_id"
       t.index :user_id, name: "index_queries_on_user_id"

@@ -50,7 +50,7 @@ class AggregatedMeetingMigrations < ActiveRecord::Migration[8.0]
     20240516102219_fix_untitled_meetings
   ].freeze
 
-  def up
+  def up # rubocop:disable Metrics/AbcSize
     Migration::MigrationSquasher.squash(migrations) do
       create_table :meeting_contents do |t|
         t.string :type

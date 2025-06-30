@@ -28,7 +28,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 # ++
 
-Dir["#{Rails.root.join('db/migrate/tables/*.rb')}"].each { |file| require file }
+Dir[Rails.root.join("db/migrate/tables/*.rb").to_s].each { |file| require file }
 
 # This migration aggregates a set of former migrations
 class AggregatedMigrations < ActiveRecord::Migration[8.0]
@@ -36,6 +36,7 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
   end
 
   @tables = [
+    Tables::Projects,
     Tables::WorkPackages,
     Tables::Users,
     Tables::GroupUsers,
@@ -43,7 +44,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::Relations,
     Tables::WorkPackageHierarchies,
     Tables::Statuses,
-    Tables::Projects,
     Tables::Sessions,
     Tables::Announcements,
     Tables::Attachments,
@@ -115,7 +115,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::Views,
     Tables::OAuthClients,
     Tables::OAuthClientTokens,
-    Tables::WeekDays,
     Tables::NonWorkingDays,
     Tables::PaperTrailAudits
   ]
@@ -275,9 +274,36 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
       20220622151721_drop_project_associations
       20220629061540_add_paper_trail
       20220629073727_add_polymorphic_integration_to_oauth_application
+      20220712132505_add_foreign_key_constraint_for_type_color_id
+      20220714145356_migrate_work_package_export_settings
+      20220804112533_remove_notification_cleanup_job
+      20220811061024_rename_work_package_export_limit
+      20220817154403_remove_work_packages_duration_field_active_setting
+      20220818074150_fix_invalid_journals
+      20220818074159_fix_deleted_data_journals
+      20220830074821_add_ignore_non_working_days_to_work_package_journals
+      20220830092057_change_default_for_non_working_days
+      20220831073113_work_package_project_foreign_key
+      20220831081937_migrate_timestamps_to_with_timezone
+      20220909153412_drop_week_days
+      20220911182835_create_default_working_days_setting_entry
+      20220918165443_add_start_date_due_date_and_overdue_to_notification_settings
+      20220922200908_split_involved_notification_setting
+      20220926124435_constrain_work_package_dates
+      20220929114423_add_unique_index_to_ldap_groups_membership
+      20220930133418_set_duration_for_milestone_work_packages
+      20221017073431_remove_orphaned_tokens
+      20221017184204_change_defaults_for_notification_settings
       20221026132134_bigint_primary_and_foreign_keys
+      20221028070534_change_notification_settings_start_date_due_date_and_overdue_duration_unit_to_days
       20221027151959_remove_plaintext_tokens
+      20221029194419_add_timestamps_to_queries
+      20221115082403_add_ldap_tls_options
+      20221129074635_remove_activity_type_from_journals_table
       20221130150352_create_project_journals
+      20221201140825_add_non_null_constraint_on_projects_identifier
+      20221202130039_fill_project_journals_with_existing_data
+      20221213092910_remove_default_values_from_journal_tables_definition
       20230508150835_copy_project_status_into_projects_and_journals
       20240408132459_rename_delay_to_lag
       20240410060041_remove_virtual_delay_column
@@ -285,35 +311,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
       20240917105829_add_primary_key_to_custom_fields_projects
     ]
 
-    # 20220712132505_add_foreign_key_constraint_for_type_color_id
-    # 20220714145356_migrate_work_package_export_settings
-    # 20220804112533_remove_notification_cleanup_job
-    # 20220811061024_rename_work_package_export_limit
-    # 20220815072420_add_logged_by_to_time_entries_journals
-    # 20220817154403_remove_work_packages_duration_field_active_setting
-    # 20220818074150_fix_invalid_journals
-    # 20220818074159_fix_deleted_data_journals
-    # 20220830074821_add_ignore_non_working_days_to_work_package_journals
-    # 20220830092057_change_default_for_non_working_days
-    # 20220831073113_work_package_project_foreign_key
-    # 20220831081937_migrate_timestamps_to_with_timezone
-    # 20220909153412_drop_week_days
-    # 20220911182835_create_default_working_days_setting_entry
-    # 20220918165443_add_start_date_due_date_and_overdue_to_notification_settings
-    # 20220922200908_split_involved_notification_setting
-    # 20220926124435_constrain_work_package_dates
-    # 20220929114423_add_unique_index_to_ldap_groups_membership
-    # 20220930133418_set_duration_for_milestone_work_packages
-    # 20221017073431_remove_orphaned_tokens
-    # 20221017184204_change_defaults_for_notification_settings
-    # 20221018160449_add_logged_by_to_cost_entries
-    # 20221028070534_change_notification_settings_start_date_due_date_and_overdue_duration_unit_to_days
-    # 20221029194419_add_timestamps_to_queries
-    # 20221115082403_add_ldap_tls_options
-    # 20221129074635_remove_activity_type_from_journals_table
-    # 20221201140825_add_non_null_constraint_on_projects_identifier
-    # 20221202130039_fill_project_journals_with_existing_data
-    # 20221213092910_remove_default_values_from_journal_tables_definition
     # 20230105073117_remove_renamed_date_alert_job
     # 20230105134940_work_package_date_indices
     # 20230130134630_add_index_for_work_package_journals_project_id
@@ -381,7 +378,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     # 20240208100316_enable_required_project_custom_fields_in_all_projects
     # 20240222155909_rename_columns_on_project_queries
     # 20240227154544_remove_delayed_jobs
-    # 20240229133250_rename_delayed_job_statuses
     # 20240306083241_change_default_value_of_alternative_color
     # 20240306154734_create_good_job_labels
     # 20240306154735_create_good_job_labels_index
@@ -464,7 +460,7 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
   # been applied. In this case, remove the information about those
   # migrations from the schema_migrations table and we're done.
   def remove_applied_migration_entries(intersection)
-    execute <<-SQL + (intersection.map { |version| <<-CONDITIONS }).join(" OR ")
+    execute <<-SQL.squish + (intersection.map { |version| <<-CONDITIONS }).join(" OR ")
         DELETE FROM
           #{quoted_schema_migrations_table_name}
         WHERE
@@ -520,7 +516,7 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     "#{quoted_schema_migrations_table_name}.#{quoted_version_column_name}"
   end
 
-  def quote_value(s)
-    ActiveRecord::Base.connection.quote(s)
+  def quote_value(value)
+    ActiveRecord::Base.connection.quote(value)
   end
 end

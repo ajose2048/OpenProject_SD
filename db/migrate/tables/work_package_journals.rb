@@ -36,7 +36,7 @@ class Tables::WorkPackageJournals < Tables::Base
     create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
       t.bigint :type_id, null: false
       t.bigint :project_id, null: false
-      t.string :subject, default: "", null: false
+      t.string :subject, default: nil, null: false
       t.text :description
       t.date :due_date
       t.bigint :category_id
@@ -45,14 +45,15 @@ class Tables::WorkPackageJournals < Tables::Base
       t.bigint :priority_id, null: false
       t.bigint :version_id
       t.bigint :author_id, null: false
-      t.integer :done_ratio, default: 0, null: false
+      t.integer :done_ratio, default: nil, null: false
       t.float :estimated_hours
-      t.float :derived_estimated_hours
       t.date :start_date
       t.bigint :parent_id
       t.bigint :responsible_id
-      t.boolean :schedule_manually, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.float :derived_estimated_hours
+      t.boolean :schedule_manually, default: nil # rubocop:disable Rails/ThreeStateBooleanColumn
       t.integer :duration
+      t.boolean :ignore_non_working_days, null: false # rubocop:disable Rails/ThreeStateBooleanColumn
     end
     # rubocop:enable Metrics/AbcSize
   end

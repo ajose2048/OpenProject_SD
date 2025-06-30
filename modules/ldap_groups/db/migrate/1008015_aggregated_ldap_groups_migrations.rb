@@ -39,13 +39,15 @@ class AggregatedLdapGroupsMigrations < ActiveRecord::Migration[8.0]
     20210219092709_move_base_dn_into_filters
   ].freeze
 
-  def up
+  def up # rubocop:disable Metrics/AbcSize
     Migration::MigrationSquasher.squash(migrations) do
       create_table :ldap_groups_memberships do |t|
         t.references :user
         t.references :group
 
         t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }
+        t.index %i[user_id group_id],
+                unique: true
       end
 
       create_table :ldap_groups_synchronized_filters do |t|

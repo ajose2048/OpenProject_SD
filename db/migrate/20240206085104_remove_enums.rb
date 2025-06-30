@@ -15,13 +15,7 @@ class RemoveEnums < ActiveRecord::Migration[7.1]
                          "project_folder_mode IN ('inactive', 'manual', 'automatic')",
                          name: "project_storages_project_folder_mode_check")
 
-    change_column(:delayed_job_statuses, :status, :string, default: "in_queue")
-    add_check_constraint(:delayed_job_statuses,
-                         "status IS NULL OR status IN ('in_queue', 'error', 'in_process', 'success', 'failure', 'cancelled')",
-                         name: "delayed_job_statuses_status_check")
-
     execute <<~SQL.squish
-      DROP TYPE delayed_job_status RESTRICT;
       DROP TYPE project_folder_modes RESTRICT;
       DROP TYPE storage_health_statuses RESTRICT;
     SQL

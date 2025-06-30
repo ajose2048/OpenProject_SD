@@ -40,7 +40,7 @@ class Tables::PaperTrailAudits < Tables::Base
       t.text :stack
       t.jsonb :object
       t.jsonb :object_changes
-      t.datetime :created_at, precision: nil
+      t.datetime :created_at
 
       t.index %i(item_type item_id)
     end

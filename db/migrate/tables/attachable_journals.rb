@@ -35,7 +35,7 @@ class Tables::AttachableJournals < Tables::Base
     create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
       t.bigint :journal_id, null: false
       t.bigint :attachment_id, null: false
-      t.string :filename, default: "", null: false
+      t.string :filename, default: nil, null: false
 
       t.index :journal_id
       t.index :attachment_id

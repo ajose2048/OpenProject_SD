@@ -50,7 +50,7 @@ class AggregatedBimMigrations < ActiveRecord::Migration[8.0]
     20211022143726_remove_snapshot_data
   ].freeze
 
-  def up
+  def up # rubocop:disable Metrics/AbcSize
     Migration::MigrationSquasher.squash(migrations) do
       create_table :bcf_issues do |t|
         t.text :uuid, index: { unique: true }

@@ -34,11 +34,11 @@ class Tables::NewsJournals < Tables::Base
   def self.table(migration)
     create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
       t.bigint :project_id
-      t.string :title, limit: 60, default: "", null: false
-      t.string :summary, default: ""
+      t.string :title, limit: 60, default: nil, null: false
+      t.string :summary, default: nil
       t.text :description
       t.bigint :author_id, null: false
-      t.integer :comments_count, default: 0, null: false
+      t.integer :comments_count, default: nil, null: false
     end
   end
 end

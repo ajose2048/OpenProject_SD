@@ -39,6 +39,8 @@ class AggregatedCostsMigrations < ActiveRecord::Migration[8.0]
     20201001184404_rename_timestamp_on_time_and_cost_entry
     20220608213712_add_logged_by_id_to_time_entries
     20220707192304_backfill_time_entries_with_logged_by_id
+    20220815072420_add_logged_by_to_time_entries_journals
+    20221018160449_add_logged_by_to_cost_entries
     20230622074222_add_ongoing_to_time_entry
   ].freeze
 
@@ -60,6 +62,7 @@ class AggregatedCostsMigrations < ActiveRecord::Migration[8.0]
         t.integer :tyear, null: false
         t.integer :tmonth, null: false
         t.integer :tweek, null: false
+        t.references :logged_by, foreign_key: { to_table: :users }, index: true
       end
 
       create_table :cost_types do |t|
@@ -94,7 +97,7 @@ class AggregatedCostsMigrations < ActiveRecord::Migration[8.0]
         t.decimal :overridden_costs, precision: 15, scale: 4
         t.decimal :costs,            precision: 15, scale: 4
         t.bigint :rate_id
-        t.references :logged_by, foreign_key: { to_table: :users }, index: true
+        t.references :logged_by, foreign_key: { to_table: :users }, index: true, null: false
         t.boolean :ongoing, null: false, default: false, index: true
 
         t.index :activity_id, name: "index_time_entries_on_activity_id"
@@ -120,6 +123,7 @@ class AggregatedCostsMigrations < ActiveRecord::Migration[8.0]
         t.decimal :overridden_costs, precision: 15, scale: 2, null: true
         t.decimal :costs, precision: 15, scale: 2, null: true
         t.bigint :rate_id
+        t.references :logged_by, foreign_key: { to_table: :users }, index: true, null: false
       end
 
       create_table :time_entry_activities_projects do |t|
