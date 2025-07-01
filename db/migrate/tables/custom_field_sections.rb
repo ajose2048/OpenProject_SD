@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,22 +26,18 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-require_relative "migration_utils/permission_adder"
+require_relative "base"
 
-class AddShareWorkpackagesPermission < ActiveRecord::Migration[7.0]
-  # Decouple ActiveRecord model from Migration
-  class MigrationRolePermission < ApplicationRecord
-    self.table_name = "role_permissions"
-  end
+class Tables::CustomFieldSections < Tables::Base
+  def self.table(migration)
+    create_table migration do |t|
+      t.integer :position
+      t.string :name
+      t.string :type # project or nil (-> work_package)
 
-  def up
-    ::Migration::MigrationUtils::PermissionAdder.add(:manage_members, :share_work_packages)
-    ::Migration::MigrationUtils::PermissionAdder.add(:edit_work_packages, :share_work_packages)
-  end
-
-  def down
-    MigrationRolePermission.where(permission: "share_work_packages").delete_all
+      t.timestamps
+    end
   end
 end

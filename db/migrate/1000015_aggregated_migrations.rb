@@ -58,6 +58,7 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::LdapAuthSources,
     Tables::Forums,
     Tables::Messages,
+    Tables::CustomFieldSections,
     Tables::CustomFields,
     Tables::CustomFieldsProjects,
     Tables::CustomFieldsTypes,
@@ -121,7 +122,8 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     Tables::OAuthClients,
     Tables::OAuthClientTokens,
     Tables::NonWorkingDays,
-    Tables::PaperTrailAudits
+    Tables::PaperTrailAudits,
+    Tables::ProjectCustomFieldProjectMappings
   ]
 
   def self.tables
@@ -336,35 +338,35 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
       20230803113215_add_indices_to_work_package_journals
       20230808080001_remove_some_string_length_constraints
       20230808140921_add_derived_remaining_hours_to_work_packages
+      20230810074642_add_optional_entity_to_members
+      20230829151629_add_copy_work_packages_permission_to_roles
+      20230905090205_add_share_workpackages_permission
+      20230905126002_add_export_cover_to_custom_style
+      20230911093530_remove_news_journals_title_length_constraint
+      20230912185647_add_view_shared_work_packages_permission
+      20231002141527_fix_default_language_value_for_chinese_simplified
+      20231005113307_role_to_project_role
+      20231017093339_add_allow_non_open_versions_to_custom_fields
+      20231024150429_add_shared_to_notification_settings
+      20231026111049_add_public_permissions_to_project_roles
+      20231027102747_rollback_create_meeting_agendas_and_split_edit_meeting_role
+      20231031133334_create_project_custom_field_project_mappings
+      20231031133334_create_project_custom_field_project_mappings
+      20231105194747_add_data_to_tokens
+      20231123111357_create_custom_field_sections
+      20231128080650_add_work_package_roles
+      20231201085450_change_view_of_queries_with_timeline_to_gantt
+      20231205143648_add_add_work_package_attachment_permission_to_commenters
+      20231212131603_set_custom_fields_filter_default_true
+      20231227100753_fix_derived_work_and_remaining_work_values
       20240206085104_remove_enums
       20240408132459_rename_delay_to_lag
       20240410060041_remove_virtual_delay_column
       20240620115412_add_project_attribute_roles
       20240917105829_add_primary_key_to_custom_fields_projects
+      20240930122522_change_view_of_queries_with_timeline_to_gantt_again
     ]
 
-    # 20230810074642_add_optional_entity_to_members
-    # 20230829151629_add_copy_work_packages_permission_to_roles
-    # 20230905090205_add_share_workpackages_permission
-    # 20230905126002_add_export_cover_to_custom_style
-    # 20230911093530_remove_news_journals_title_length_constraint
-    # 20230912185647_add_view_shared_work_packages_permission
-    # 20231002141527_fix_default_language_value_for_chinese_simplified
-    # 20231005113307_role_to_project_role
-    # 20231017093339_add_allow_non_open_versions_to_custom_fields
-    # 20231020154219_add_trgm_index_to_meeting_agenda_item_notes
-    # 20231024150429_add_shared_to_notification_settings
-    # 20231025144701_migrate_agenda_item_permissions
-    # 20231026111049_add_public_permissions_to_project_roles
-    # 20231027102747_rollback_create_meeting_agendas_and_split_edit_meeting_role
-    # 20231031133334_create_project_custom_field_project_mappings
-    # 20231105194747_add_data_to_tokens
-    # 20231123111357_create_custom_field_sections
-    # 20231128080650_add_work_package_roles
-    # 20231201085450_change_view_of_queries_with_timeline_to_gantt
-    # 20231205143648_add_add_work_package_attachment_permission_to_commenters
-    # 20231212131603_set_custom_fields_filter_default_true
-    # 20231227100753_fix_derived_work_and_remaining_work_values
     # 20240104172050_add_project_queries
     # 20240115112549_fix_spent_time_widget_identifier
     # 20240116165933_add_derived_done_ratio_to_work_packages
@@ -422,7 +424,6 @@ class AggregatedMigrations < ActiveRecord::Migration[8.0]
     # 20240909151818_migrate_legacy_default_theme_to_light_theme
     # 20240920152544_set_versions_name_collation
     # 20240924114246_create_hierarchical_items
-    # 20240930122522_change_view_of_queries_with_timeline_to_gantt_again
     # 20241001205821_add_standard_global_role
     # 20241002151949_remove_hide_mail_from_user_preferences
     # 20241015081341_remove_obsolete_design_variables

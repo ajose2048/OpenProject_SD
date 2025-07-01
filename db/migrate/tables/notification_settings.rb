@@ -57,13 +57,12 @@ class Tables::NotificationSettings < Tables::Base
       t.boolean :wiki_page_updated, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :membership_added, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :membership_updated, default: false, index: true # rubocop:disable Rails/ThreeStateBooleanColumn
-
-      t.column :start_date, :integer, default: 1
-      t.column :due_date, :integer, default: 1
-      t.column :overdue, :integer, default: nil
-
-      t.column :assignee, :boolean, default: true, null: false
-      t.column :responsible, :boolean, default: true, null: false
+      t.integer :start_date, default: 1
+      t.integer :due_date, default: 1
+      t.integer :overdue, default: nil
+      t.boolean :assignee, default: true, null: false
+      t.boolean :responsible, default: true, null: false
+      t.boolean :shared, default: false, null: false
 
       t.index %i[user_id],
               unique: true,

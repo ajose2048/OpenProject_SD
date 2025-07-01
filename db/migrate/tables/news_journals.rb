@@ -33,11 +33,11 @@ require_relative "base"
 class Tables::NewsJournals < Tables::Base
   def self.table(migration)
     create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
-      t.bigint :project_id, index: true
-      t.string :title, limit: 60, default: nil, null: false
+      t.references :project, index: true
+      t.string :title, limit: nil, default: nil, null: false
       t.string :summary, default: nil
       t.text :description
-      t.bigint :author_id, null: false
+      t.references :author, null: false, index: false
       t.integer :comments_count, default: nil, null: false
     end
   end

@@ -40,6 +40,8 @@ class Tables::CustomStyles < Tables::Base
       t.string :theme, default: OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME
       t.string :theme_logo, default: nil
       t.string :export_logo, default: nil
+      t.string :export_cover, default: nil
+      t.string :export_cover_text_color, default: nil
     end
   end
 end

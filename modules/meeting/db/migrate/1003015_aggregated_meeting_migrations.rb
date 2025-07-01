@@ -48,6 +48,8 @@ class AggregatedMeetingMigrations < ActiveRecord::Migration[8.0]
     20240418110249_set_author_as_presenter
     20240426073948_create_recurring_meetings
     20240516102219_fix_untitled_meetings
+    20231020154219_add_trgm_index_to_meeting_agenda_item_notes
+    20231025144701_migrate_agenda_item_permissions
   ].freeze
 
   def up # rubocop:disable Metrics/AbcSize
@@ -143,6 +145,8 @@ class AggregatedMeetingMigrations < ActiveRecord::Migration[8.0]
         t.integer :lock_version, default: 0, null: false
         t.references :presenter, foreign_key: { to_table: :users }, index: true
         t.references :meeting_section
+
+        t.index :notes, using: "gin", opclass: :gin_trgm_ops
       end
 
       create_table :meeting_agenda_item_journals do |t|

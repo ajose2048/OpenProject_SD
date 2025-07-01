@@ -31,7 +31,7 @@
 require_relative "base"
 
 class Tables::Journals < Tables::Base
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.references :journable, polymorphic: true, index: false
       t.bigint :user_id, null: false, index: true

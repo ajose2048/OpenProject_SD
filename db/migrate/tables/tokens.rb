@@ -38,6 +38,7 @@ class Tables::Tokens < Tables::Base
       t.string :value, default: "", null: false, limit: 128
       t.datetime :created_at, precision: nil, null: false, default: -> { "CURRENT_TIMESTAMP" }
       t.datetime :expires_on, precision: nil, null: true
+      t.json :data, null: true
     end
   end
 end

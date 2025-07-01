@@ -31,8 +31,7 @@
 require_relative "base"
 
 class Tables::CustomFields < Tables::Base
-  # rubocop:disable Metrics/AbcSize
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.string :type, limit: 30, default: "", null: false
       t.string :field_format, limit: 30, default: "", null: false
@@ -41,7 +40,7 @@ class Tables::CustomFields < Tables::Base
       t.integer :max_length, default: 0, null: false
       t.boolean :is_required, default: false, null: false
       t.boolean :is_for_all, default: false, null: false
-      t.boolean :is_filter, default: false, null: false
+      t.boolean :is_filter, default: true, null: false
       t.integer :position, default: 1
       t.boolean :searchable, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :editable, default: true # rubocop:disable Rails/ThreeStateBooleanColumn
@@ -52,9 +51,11 @@ class Tables::CustomFields < Tables::Base
       t.datetime :created_at, precision: nil
       t.datetime :updated_at, precision: nil
       t.boolean :content_right_to_left, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.boolean :allow_non_open_versions, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
+      t.references :custom_field_section
+      t.integer :position_in_custom_field_section, null: true
 
       t.index %i[id type], name: "index_custom_fields_on_id_and_type"
     end
   end
-  # rubocop:enable Metrics/AbcSize
 end
