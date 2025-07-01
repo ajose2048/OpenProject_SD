@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,18 +26,15 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class CreateGoodJobLabels < ActiveRecord::Migration[7.1]
-  def change
-    reversible do |dir|
-      dir.up do
-        # Ensure this incremental update migration is idempotent
-        # with monolithic install migration.
-        return if connection.column_exists?(:good_jobs, :labels)
-      end
+require_relative "base"
+
+class Tables::GoodJobProcesses < Tables::Base
+  def self.table(migration)
+    create_table migration, id: :uuid do |t|
+      t.timestamps
+      t.jsonb :state
     end
-
-    add_column :good_jobs, :labels, :text, array: true
   end
 end

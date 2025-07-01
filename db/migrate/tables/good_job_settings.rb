@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,27 +26,17 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class CreateGoodJobLabelsIndex < ActiveRecord::Migration[7.1]
-  disable_ddl_transaction!
+require_relative "base"
 
-  def change
-    reversible do |dir|
-      dir.up do
-        unless connection.index_name_exists?(:good_jobs, :index_good_jobs_on_labels)
-          add_index :good_jobs, :labels, using: :gin,
-                                         where: "(labels IS NOT NULL)",
-                                         name: :index_good_jobs_on_labels,
-                                         algorithm: :concurrently
-        end
-      end
-
-      dir.down do
-        if connection.index_name_exists?(:good_jobs, :index_good_jobs_on_labels)
-          remove_index :good_jobs, name: :index_good_jobs_on_labels
-        end
-      end
+class Tables::GoodJobSettings < Tables::Base
+  def self.table(migration)
+    create_table migration, id: :uuid do |t|
+      t.timestamps
+      t.text :key
+      t.jsonb :value
+      t.index :key, unique: true
     end
   end
 end

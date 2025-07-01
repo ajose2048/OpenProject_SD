@@ -55,6 +55,7 @@ class Tables::WorkPackageJournals < Tables::Base
       t.integer :duration
       t.boolean :ignore_non_working_days, null: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.float :derived_remaining_hours
+      t.integer :derived_done_ratio, default: 0
     end
     # rubocop:enable Metrics/AbcSize
   end

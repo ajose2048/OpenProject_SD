@@ -45,11 +45,11 @@ class Tables::Attachments < Tables::Base
       t.datetime :created_at, precision: nil
       t.string :description
       t.string :file
-
       t.text :fulltext, limit: 4.megabytes
       t.tsvector :fulltext_tsv
       t.tsvector :file_tsv
       t.datetime :updated_at, precision: nil
+      t.integer :status, default: 0, null: false
 
       t.index :author_id, name: "index_attachments_on_author_id"
       t.index %i[container_id container_type], name: "index_attachments_on_container_id_and_container_type"

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,35 +26,20 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class AddDerivedDoneRatioToWorkPackages < ActiveRecord::Migration[7.0]
-  def change
-    add_column :work_packages, :derived_done_ratio, :integer, default: 0
-    add_column :work_package_journals, :derived_done_ratio, :integer, default: 0
+require_relative "base"
 
-    reversible do |direction|
-      direction.up do
-        migrate_to_derived_done_ratio
-      end
+class Tables::ProjectQueries < Tables::Base
+  def self.table(migration)
+    create_table migration do |t|
+      t.string :name, null: false
+      t.references :user, null: false
+      t.json :filters, default: []
+      t.json :selects, default: []
+      t.json :orders, default: []
 
-      direction.down do
-        rollback_from_derived_done_ratio
-      end
+      t.timestamps
     end
-  end
-
-  def migrate_to_derived_done_ratio
-    non_leaf_work_packages
-      .update_all("derived_done_ratio = done_ratio, done_ratio = 0")
-  end
-
-  def rollback_from_derived_done_ratio
-    non_leaf_work_packages
-      .update_all("done_ratio = derived_done_ratio")
-  end
-
-  def non_leaf_work_packages
-    WorkPackage.where.not(id: WorkPackage.leaves)
   end
 end
