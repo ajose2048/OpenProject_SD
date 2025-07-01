@@ -45,7 +45,7 @@ class Tables::WorkPackages < Tables::Base
       t.bigint :version_id, index: true
       t.bigint :author_id, null: false, index: true
       t.integer :lock_version, default: 0, null: false
-      t.integer :done_ratio, default: 0, null: false
+      t.integer :done_ratio, default: nil, null: true
       t.float :estimated_hours
       t.timestamps precision: nil, null: true, index: true
       t.date :start_date, index: true
@@ -56,7 +56,7 @@ class Tables::WorkPackages < Tables::Base
       t.integer :duration
       t.boolean :ignore_non_working_days, default: false, null: false
       t.float :derived_remaining_hours
-      t.integer :derived_done_ratio, default: 0
+      t.integer :derived_done_ratio, default: nil, null: true
 
       t.index %i[project_id updated_at]
       t.index :schedule_manually, where: :schedule_manually

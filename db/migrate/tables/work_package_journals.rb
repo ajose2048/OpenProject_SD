@@ -45,7 +45,7 @@ class Tables::WorkPackageJournals < Tables::Base
       t.bigint :priority_id, null: false
       t.bigint :version_id, index: true
       t.bigint :author_id, null: false, index: true
-      t.integer :done_ratio, default: nil, null: false
+      t.integer :done_ratio, default: nil, null: true
       t.float :estimated_hours
       t.date :start_date, index: true
       t.bigint :parent_id, index: true
@@ -55,7 +55,7 @@ class Tables::WorkPackageJournals < Tables::Base
       t.integer :duration
       t.boolean :ignore_non_working_days, null: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.float :derived_remaining_hours
-      t.integer :derived_done_ratio, default: 0
+      t.integer :derived_done_ratio, default: nil, null: true
     end
     # rubocop:enable Metrics/AbcSize
   end

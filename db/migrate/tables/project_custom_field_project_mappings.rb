@@ -39,6 +39,10 @@ class Tables::ProjectCustomFieldProjectMappings < Tables::Base
       t.references :project, foreign_key: true
 
       t.timestamps
+
+      t.index %i[project_id custom_field_id],
+              unique: true,
+              name: "index_project_custom_field_project_mappings_unique"
     end
   end
 end

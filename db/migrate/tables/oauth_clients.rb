@@ -36,7 +36,6 @@ class Tables::OAuthClients < Tables::Base
       t.string :client_id, null: false
       t.string :client_secret, null: true
       t.references :integration, polymorphic: true, index: { unique: true }, null: false
-
       t.timestamps precision: nil
     end
   end

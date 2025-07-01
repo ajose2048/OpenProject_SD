@@ -44,7 +44,7 @@ class Tables::CustomFields < Tables::Base
       t.integer :position, default: 1
       t.boolean :searchable, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.boolean :editable, default: true # rubocop:disable Rails/ThreeStateBooleanColumn
-      t.boolean :visible, default: true, null: false
+      t.boolean :admin_only, default: false, null: false
       t.boolean :multi_value, default: false # rubocop:disable Rails/ThreeStateBooleanColumn
       t.text :default_value
       t.string :name, limit: nil, default: nil

@@ -38,8 +38,8 @@ class Tables::ProjectQueries < Tables::Base
       t.json :filters, default: []
       t.json :selects, default: []
       t.json :orders, default: []
-
       t.timestamps
+      t.boolean :public, default: false, null: false, index: true
     end
   end
 end

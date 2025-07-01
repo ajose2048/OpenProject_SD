@@ -31,7 +31,7 @@
 require_relative "base"
 
 class Tables::OAuthApplications < Tables::Base
-  def self.table(migration)
+  def self.table(migration) # rubocop:disable Metrics/AbcSize
     create_table migration do |t|
       t.string :name, null: false
       t.string :uid, null: false
@@ -48,6 +48,8 @@ class Tables::OAuthApplications < Tables::Base
       # Allow to map a user to use for client credentials auth flow
       t.foreign_key :users, column: :client_credentials_user_id, on_delete: :nullify
       t.references :integration, polymorphic: true
+      t.column :enabled, :boolean, default: true, null: false
+      t.column :builtin, :boolean, default: false, null: false
 
       t.index :uid, unique: true
       t.index %i[owner_id owner_type]

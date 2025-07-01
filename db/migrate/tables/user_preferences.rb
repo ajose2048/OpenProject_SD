@@ -32,9 +32,10 @@ require_relative "base"
 
 class Tables::UserPreferences < Tables::Base
   def self.table(migration)
-    create_table migration do |t| # rubocop:disable Rails/CreateTableWithTimestamps
+    create_table migration do |t|
       t.bigint :user_id, null: false
       t.jsonb :settings, default: {}
+      t.timestamps default: DateTime.now
 
       t.index :user_id,
               name: "index_user_preferences_on_user_id"

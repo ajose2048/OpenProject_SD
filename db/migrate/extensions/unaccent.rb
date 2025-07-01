@@ -1,4 +1,6 @@
-#-- copyright
+# frozen_string_literal: true
+
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -24,20 +26,18 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class UpdateDefaultProjectColumns < ActiveRecord::Migration[7.1]
-  def up
-    return unless Setting.where(name: "enabled_projects_columns").exists? # rubocop:disable Rails/WhereExists
+require_relative "base"
 
-    columns = Setting.enabled_projects_columns
-    columns.unshift("name") if columns.exclude?("name")
-    columns.unshift("favored") if columns.exclude?("favored")
+class Extensions::Unaccent < Extensions::Base
+  extension "unaccent"
+  module_text <<~MESSAGE
 
-    Setting.enabled_projects_columns = columns
-  end
+    \e[33mWARNING:\e[0m Could not find the `unaccent` extension for PostgreSQL.
+    Please install the postgresql-contrib module for your PostgreSQL installation and re-run the migrations.
 
-  def down
-    # Nothing to do
-  end
+    Read more about the contrib module at `https://www.postgresql.org/docs/current/contrib.html`.
+
+  MESSAGE
 end

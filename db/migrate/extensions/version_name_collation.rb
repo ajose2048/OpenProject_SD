@@ -1,4 +1,6 @@
-#-- copyright
+# frozen_string_literal: true
+
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -24,17 +26,22 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-require_relative "migration_utils/utils"
+require_relative "base"
 
-class RenameVisibleToAdminOnlyInCustomFields < ActiveRecord::Migration[7.1]
-  include ::Migration::Utils
+class Extensions::VersionNameCollation < Extensions::Base
+  creation_sql <<~SQL.squish
+    CREATE COLLATION IF NOT EXISTS versions_name (provider = icu, locale = "und-u-kn-true")
+  SQL
+  extension "encoding"
+  module_text <<~MESSAGE
 
-  def change
-    rename_column :custom_fields, :visible, :admin_only
-    change_column_default :custom_fields, :admin_only, from: true, to: false
+    \e[31mERROR:\e[0m Failed to create an ICU collation with current database encoding.
+    You need to change the database encoding before proceeding.
 
-    execute_sql("UPDATE custom_fields SET admin_only = NOT admin_only")
-  end
+    Please check the instructions on how to do it:
+    https://www.openproject.org/docs/installation-and-operations/misc/changing-database-encoding/
+
+  MESSAGE
 end

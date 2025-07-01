@@ -38,6 +38,12 @@ class Tables::CustomOptions < Tables::Base
       t.boolean :default_value
       t.text :value
       t.timestamps precision: nil, null: true
+
+      t.index :custom_field_id
+
+      t.index :value,
+              using: "gin",
+              opclass: :gin_trgm_ops
     end
   end
 end

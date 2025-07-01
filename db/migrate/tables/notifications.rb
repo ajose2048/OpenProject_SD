@@ -41,7 +41,6 @@ class Tables::Notifications < Tables::Base
       t.references :actor, null: true, foreign_key: { to_table: :users }
 
       t.references :resource, polymorphic: true, null: false
-      t.references :project
       t.references :journal, foreign_key: { on_delete: :cascade }
 
       t.timestamps precision: nil

@@ -45,6 +45,7 @@ class Tables::Projects < Tables::Base
       t.boolean :templated, default: false, null: false
       t.integer :status_code
       t.text :status_explanation
+      t.jsonb :settings, null: false, default: {}
 
       t.index :lft, name: "index_projects_on_lft"
       t.index :rgt, name: "index_projects_on_rgt"

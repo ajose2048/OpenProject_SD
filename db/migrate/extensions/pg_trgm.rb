@@ -32,5 +32,12 @@ require_relative "base"
 
 class Extensions::PgTrgm < Extensions::Base
   extension "pg_trgm"
-  module_text "Read more about the contrib module at `https://www.postgresql.org/docs/current/contrib.html`."
+  module_text <<~MESSAGE
+
+    \e[33mWARNING:\e[0m Could not find the `pg_trgm` extension for PostgreSQL.
+    Please install the postgresql-contrib module for your PostgreSQL installation and re-run the migrations.
+
+    Read more about the contrib module at `https://www.postgresql.org/docs/current/contrib.html`.
+
+  MESSAGE
 end

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,34 +26,22 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class MigrateLegacyDefaultThemeToLightTheme < ActiveRecord::Migration[7.1]
-  # Migrate legacy `default` theme to `light` theme
-  #
-  # Moving from:
-  # {
-  #   "settings": {
-  #     "theme": "default",
-  #     "foo": "bar"
-  #   }
-  # }
-  #
-  # To:
-  # {
-  #   "settings": {
-  #     "theme": "light", # current default theme
-  #     "foo": "bar"
-  #   }
-  # }
-  def up
-    execute <<-SQL.squish
-      UPDATE user_preferences
-      SET settings = jsonb_set(settings, '{theme}', '"light"')
-      WHERE settings->>'theme' = 'default';
-    SQL
+require_relative "base"
+
+class Tables::EmojiReactions < Tables::Base
+  def self.table(migration)
+    create_table migration do |t|
+      t.references :user, null: false, foreign_key: true
+      t.references :reactable, polymorphic: true, null: false
+      t.string :reaction, null: false
+      t.timestamps
+
+      t.index :reaction
+      t.index %i[user_id reactable_type reactable_id reaction],
+              unique: true,
+              name: "index_emoji_reactions_uniqueness"
+    end
   end
-
-  # no-op
-  def down; end
 end

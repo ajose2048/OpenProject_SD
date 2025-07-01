@@ -1,6 +1,6 @@
-# frozen_string_literal:true
+# frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -26,10 +26,22 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class AddLockVersionToOAuthClientTokens < ActiveRecord::Migration[7.1]
-  def change
-    add_column :oauth_client_tokens, :lock_version, :integer, default: 0, null: false
+require_relative "base"
+
+class Tables::AuthProviders < Tables::Base
+  def self.table(migration)
+    create_table migration do |t|
+      t.string :type, null: false
+      t.string :display_name, null: false, index: { unique: true }
+      t.string :slug, null: false, index: { unique: true }
+      t.boolean :available, null: false, default: true
+      t.boolean :limit_self_registration, null: false, default: false
+      t.jsonb :options, default: {}, null: false
+      t.references :creator, null: false, index: true, foreign_key: { to_table: :users }
+
+      t.timestamps
+    end
   end
 end

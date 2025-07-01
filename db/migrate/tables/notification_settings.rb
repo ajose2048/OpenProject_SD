@@ -62,7 +62,7 @@ class Tables::NotificationSettings < Tables::Base
       t.integer :overdue, default: nil
       t.boolean :assignee, default: true, null: false
       t.boolean :responsible, default: true, null: false
-      t.boolean :shared, default: false, null: false
+      t.boolean :shared, default: true, null: false
 
       t.index %i[user_id],
               unique: true,

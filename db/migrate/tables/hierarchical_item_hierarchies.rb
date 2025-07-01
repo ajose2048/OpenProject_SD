@@ -28,36 +28,21 @@
 # See COPYRIGHT and LICENSE files for more details.
 # ++
 
-require "spec_helper"
-require Rails.root.join("db/migrate/20241002151949_remove_hide_mail_from_user_preferences.rb")
+require_relative "base"
 
-RSpec.describe RemoveHideMailFromUserPreferences, type: :model do
-  # Silencing migration logs, since we are not interested in that during testing
-  subject(:run_migration) do
-    perform_enqueued_jobs do
-      ActiveRecord::Migration.suppress_messages { described_class.new.up }
-    end
-  end
+class Tables::HierarchicalItemHierarchies < Tables::Base
+  def self.table(migration)
+    create_table migration, id: false do |t|
+      t.integer :ancestor_id, null: false # TODO: turn into bigint
+      t.integer :descendant_id, null: false # TODO: turn into bigint
+      t.integer :generations, null: false
 
-  context "when hide_mail user preference exists" do
-    before do
-      create(:user_preference, settings: { hide_mail: true, other: "setting" })
-    end
+      t.index %i[ancestor_id descendant_id generations],
+              unique: true,
+              name: "item_anc_desc_idx"
 
-    it "removes the flag" do
-      run_migration
-      expect(UserPreference.first.settings).to eq({ "other" => "setting" })
-    end
-  end
-
-  context "when hide_mail user preference does not exists" do
-    before do
-      create(:user_preference, settings: { other: "setting" })
-    end
-
-    it "does nothing" do
-      run_migration
-      expect(UserPreference.first.settings).to eq({ "other" => "setting" })
+      t.index [:descendant_id],
+              name: "item_desc_idx"
     end
   end
 end

@@ -1,4 +1,6 @@
-#-- copyright
+# frozen_string_literal: true
+
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -24,41 +26,21 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class WorkPackages::Progress::MigrateRemoveTotalsFromChildlessWorkPackagesJob < WorkPackages::Progress::Job
-  include WorkPackages::Progress::SqlCommandsForMigration
+require_relative "base"
 
-  def perform
-    updated_work_package_ids = remove_totals_from_childless_work_packages
-    create_journals_for_updated_work_packages(updated_work_package_ids, cause: journal_cause)
-  end
+class Tables::Favorites < Tables::Base
+  def self.table(migration)
+    create_table migration do |t|
+      t.references :user, null: false, foreign_key: true, index: true
+      t.references :favored, null: false, polymorphic: true
 
-  private
+      t.timestamps
 
-  def journal_cause
-    { type: "system_update", feature: "totals_removed_from_childless_work_packages" }
-  end
-
-  def remove_totals_from_childless_work_packages
-    results = execute(<<~SQL.squish)
-      UPDATE work_packages
-      SET derived_estimated_hours = NULL,
-          derived_remaining_hours = NULL,
-          derived_done_ratio = NULL
-      WHERE work_packages.id IN (
-        SELECT ancestor_id AS id
-        FROM work_package_hierarchies
-        GROUP BY id
-        HAVING MAX(generations) = 0
-      )
-      AND (
-        work_packages.derived_estimated_hours IS NOT NULL
-        OR work_packages.derived_remaining_hours IS NOT NULL
-        OR work_packages.derived_done_ratio IS NOT NULL
-      )
-      RETURNING work_packages.id
-    SQL
-    results.column_values(0)
+      t.index %i[favored_type favored_id]
+      t.index %i[user_id favored_type favored_id],
+              unique: true
+    end
   end
 end

@@ -34,7 +34,7 @@ class Tables::Versions < Tables::Base
   def self.table(migration)
     create_table migration do |t|
       t.bigint :project_id, null: false
-      t.string :name, default: "", null: false
+      t.string :name, default: "", null: false, collation: "versions_name"
       t.string :description, default: ""
       t.date :effective_date
       t.timestamps precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: true

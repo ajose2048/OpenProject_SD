@@ -36,25 +36,35 @@ class Extensions::Base
       @extension = name
     end
 
-    def module_text(text)
-      @module_text = text
+    def creation_sql(sql = nil)
+      if sql
+        @creation_sql = sql
+      else
+        @creation_sql ||= <<~SQL.squish
+          CREATE EXTENSION IF NOT EXISTS #{@extension} WITH SCHEMA pg_catalog;
+        SQL
+      end
+    end
+
+    def module_text(text = nil)
+      if text
+        @module_text = text
+      else
+        @module_text ||= <<~MESSAGE
+
+          \e[33mWARNING:\e[0m Could not find the `#{@extension}` extension for PostgreSQL.
+          Please install the postgresql-contrib module for your PostgreSQL installation and re-run the migrations.
+
+        MESSAGE
+      end
     end
 
     def create(migration)
-      migration.execute("CREATE EXTENSION IF NOT EXISTS #{@extension} WITH SCHEMA pg_catalog;")
+      migration.execute(creation_sql)
     rescue StandardError => e
       raise unless e.message.include?(@extension)
 
-      warn <<~MESSAGE
-
-
-        \e[33mWARNING:\e[0m Could not find the `#{@extension}` extension for PostgreSQL.
-        Please install the postgresql-contrib module for your PostgreSQL installation and re-run the migrations.
-        #{@module_text}
-
-      MESSAGE
-
-      raise e
+      abort module_text
     end
   end
 end
