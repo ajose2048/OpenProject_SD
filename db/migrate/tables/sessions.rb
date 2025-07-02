@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -33,11 +35,15 @@ class Tables::Sessions < Tables::Base
     create_table migration do |t|
       t.string :session_id, null: false
       t.text :data
-      t.timestamps null: true
-      t.belongs_to :user, type: :int, index: false
+      t.datetime :updated_at, precision: nil, null: true
+      t.belongs_to :user, index: false
 
       t.index :session_id
       t.index :updated_at
     end
+
+    migration.execute <<~SQL.squish
+      ALTER TABLE "sessions" SET UNLOGGED
+    SQL
   end
 end
