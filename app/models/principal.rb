@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -65,6 +67,8 @@ class Principal < ApplicationRecord
            foreign_key: "user_id"
   has_many :projects, through: :memberships
   has_many :categories, foreign_key: "assigned_to_id", dependent: :nullify, inverse_of: :assigned_to
+  has_many :user_auth_provider_links, dependent: :destroy, foreign_key: :user_id
+  has_many :auth_providers, through: :user_auth_provider_links
 
   has_paper_trail
 
@@ -157,6 +161,20 @@ class Principal < ApplicationRecord
       .or(me)
   end
 
+  def active_user_auth_provider_link
+    # note: order("updated_at") is not used, because it returns nil if relation is not persisted
+    user_auth_provider_links.max_by(&:updated_at)
+  end
+
+  def identity_url
+    link = active_user_auth_provider_link
+    "#{link.auth_provider.slug}:#{link.external_id}" if link.present?
+  end
+
+  def authentication_provider
+    active_user_auth_provider_link&.auth_provider
+  end
+
   # Helper method to identify internal users
   def builtin?
     false
@@ -165,7 +183,7 @@ class Principal < ApplicationRecord
   ##
   # Allows the API and other sources to determine locking actions
   # on represented collections of children of Principals.
-  # Must be overridden by User
+  # Must be overridden by descendants
   def lockable?
     false
   end
@@ -190,6 +208,47 @@ class Principal < ApplicationRecord
       # groups after users
       other.class.name <=> self.class.name
     end
+  end
+
+  def scim_active=(is_active)
+    if is_active
+      activate
+      true
+    else
+      lock if active?
+      false
+    end
+  end
+
+  def scim_active
+    active?
+  end
+
+  def scim_external_id
+    active_user_auth_provider_link&.external_id
+  end
+
+  def scim_external_id=(external_id)
+    oidc_provider = User.current.service_account_association.service.auth_provider
+
+    "::#{self.class}s::SetAttributesService"
+      .constantize
+      .new(user: User.current, model: self, contract_class: EmptyContract)
+      .call(identity_url: "#{oidc_provider.slug}:#{external_id}")
+      .on_failure { |result| raise result.to_s }
+    external_id
+  end
+
+  def self.scim_mutable_attributes
+    # Allow mutation of everything with a write accessor
+    nil
+  end
+
+  def self.scim_timestamps_map
+    {
+      created: :created_at,
+      lastModified: :updated_at
+    }
   end
 
   class << self
