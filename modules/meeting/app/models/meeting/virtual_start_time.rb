@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -80,7 +81,7 @@ module Meeting::VirtualStartTime
 
     return if date.nil? || time.nil?
 
-    Time.zone.local(
+    time_zone.local(
       date.year,
       date.month,
       date.day,
@@ -92,7 +93,7 @@ module Meeting::VirtualStartTime
   def set_initial_values
     # set defaults
     # Start date is set to tomorrow at 10 AM (Current users local time)
-    write_attribute(:start_time, User.current.time_zone.now.at_midnight + 34.hours) if start_time.nil?
+    write_attribute(:start_time, time_zone.now.at_midnight + 34.hours) if start_time.nil?
     update_derived_fields
   end
 
@@ -112,8 +113,8 @@ module Meeting::VirtualStartTime
   end
 
   def update_derived_fields
-    @start_date = format_date(start_time, format: "%Y-%m-%d")
-    @start_time_hour = format_time(start_time, include_date: false, format: "%H:%M")
+    @start_date = format_date(start_time, time_zone:, format: "%Y-%m-%d")
+    @start_time_hour = format_time(start_time, time_zone:, include_date: false, format: "%H:%M")
   end
 
   ##
