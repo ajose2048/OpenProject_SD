@@ -51,6 +51,8 @@ module MeetingAgendaItems
     end
 
     def edit_action_item(menu)
+      return unless edit_enabled?
+
       menu.with_item(label: t("label_agenda_outcome_edit"),
                      href: edit_meeting_outcome_path(@meeting, @meeting_outcome),
                      content_arguments: {
@@ -70,6 +72,8 @@ module MeetingAgendaItems
     end
 
     def delete_action_item(menu)
+      return unless edit_enabled?
+
       menu.with_item(label: t("label_agenda_outcome_delete"),
                      scheme: :danger,
                      href: meeting_outcome_path(@meeting, @meeting_outcome),
